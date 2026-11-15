@@ -27,6 +27,7 @@ brew "atuin"
 
 # ── Auditoría y desarrollo ────────────────────────────────────────────────────
 brew "shellcheck"
+brew "gitleaks"
 
 # ── Web / bug bounty (herramientas de sistema) ────────────────────────────────
 brew "nmap"
