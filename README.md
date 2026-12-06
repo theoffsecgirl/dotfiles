@@ -15,8 +15,6 @@
 
 A macOS-first, terminal-centric dotfiles setup managed with [GNU Stow](https://www.gnu.org/software/stow/) and a `Makefile`. It covers shell configuration (zsh), Neovim, tmux, Ghostty and git.
 
-The bug bounty / pentesting pipeline (recon scripts, containers, hunting workspace template) used to live in this repo. It has since moved to a separate, private repo. This repo no longer contains or depends on it.
-
 ## Install
 
 > ⚠️ **Brand-new / freshly reinstalled Mac (no Homebrew yet)?** Skip straight to `make macos` below — `make install` alone will fail with `stow: No such file or directory` because Homebrew and Stow aren't installed yet.

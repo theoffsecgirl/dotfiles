@@ -1,7 +1,6 @@
 # dotfiles-ref — cheatsheet interactivo de mi setup de dotfiles
 # Shell, git, navegación, utilidades generales.
-# El pipeline de bug bounty (recon, hunt-ai, etc.) vive ahora en el repo
-# separado bugbounty-toolkit — este cheatsheet ya no referencia esos comandos.
+# El tooling de recon (hunt-ai, etc.) vive en otro repo: aquí no se referencia.
 # ENTER copia el snippet al portapapeles.
 # Busca por técnica, categoría, herramienta o keyword.
 # -------------------------

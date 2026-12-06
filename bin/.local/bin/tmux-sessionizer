@@ -2,7 +2,8 @@
 # tmux-sessionizer — switch rápido entre proyectos con fzf
 set -euo pipefail
 
-HUNT_ROOT="${HUNTING_HOME:-$HOME/Library/Mobile Documents/com~apple~CloudDocs/02_PROFESIONAL/bugbounty}"
+# Carpeta de trabajo: HUNTING_HOME (defínela en ~/.config/zsh/local.zsh)
+HUNT_ROOT="${HUNTING_HOME:-$HOME/work}"
 
 if [[ $# -eq 1 ]]; then
   selected="$1"

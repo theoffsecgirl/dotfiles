@@ -132,7 +132,7 @@ if command -v docker >/dev/null 2>&1; then
   alias dklog='docker logs -f'
   alias dkprune='docker system prune -f'
 
-  # Atajos rescatados de vendor/shell-utils (pre-migración a bugbounty-toolkit)
+  # Atajos rescatados de vendor/shell-utils
   alias dps='docker ps'
   alias di='docker images'
   alias dclean='docker system prune -af --volumes'
@@ -373,8 +373,8 @@ tips() {
   _tips_alias c "Limpiar pantalla"
   _tips_alias q "Salir de la shell actual"
 
-  _tips_section "BUG BOUNTY WORKFLOW"
-  _tips_cmd program-init "Inicializar programa multi-dominio en un único workspace"
+  _tips_section "RECON WORKFLOW"
+  _tips_cmd program-init "Inicializar proyecto multi-dominio en un único workspace"
   _tips_cmd program-import-brief "Importar brief.txt y generar scope-web/out-of-scope/roots"
   _tips_cmd scope-program "Recon multi-dominio usando in/roots.txt sin crear carpetas por dominio"
   _tips_cmd mktarget "Crear estructura de target single-domain"
@@ -514,5 +514,5 @@ tips() {
   fi
 }
 
-# dotfiles-ref — cheatsheet interactivo de todo el setup de dotfiles (bug bounty es una sección más)
+# dotfiles-ref — cheatsheet interactivo de todo el setup de dotfiles
 [[ -f "$HOME/.config/zsh/dotfiles-ref.zsh" ]] && source "$HOME/.config/zsh/dotfiles-ref.zsh"

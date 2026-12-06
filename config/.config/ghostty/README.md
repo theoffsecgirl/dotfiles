@@ -1,6 +1,6 @@
 # Ghostty Terminal Config
 
-Config optimizada para bug bounty con Ghostty.
+Config de Ghostty orientada a trabajo en terminal (tmux, Neovim, seguridad ofensiva).
 
 ## Instalar
 

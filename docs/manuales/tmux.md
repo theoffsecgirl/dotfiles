@@ -4,7 +4,7 @@
 
 `tmux` es un multiplexor de terminal. Te permite tener varias sesiones, ventanas y paneles dentro de una sola terminal.
 
-En bug bounty sirve para no perder contexto:
+En una auditoría sirve para no perder contexto:
 - una sesión por target
 - una ventana para recon
 - una para notas
@@ -125,13 +125,12 @@ Esto es clave: te desconectas, pero todo sigue vivo.
 
 ---
 
-## 8. Flujo recomendado para bug bounty
+## 8. Flujo recomendado para auditorías
 
 > Los comandos de esta sección (`scope`, `webmap`, `paramhunt`, `jwt-decode`,
-> `race-run`, `idor-hints`, `mktarget`...) son del pipeline de bug bounty,
-> que vive en [theoffsecgirl/bugbounty-toolkit](https://github.com/theoffsecgirl/bugbounty-toolkit),
-> no en este repo de dotfiles. El patrón de organización en tmux (una sesión
-> por target, ventanas por fase) sigue siendo válido con cualquier tooling.
+> `race-run`, `idor-hints`, `mktarget`...) son de tooling externo, no de este
+> repo de dotfiles. El patrón de organización en tmux (una sesión por target,
+> ventanas por fase) sigue siendo válido con cualquier herramienta.
 
 ## Una sesión por target
 Ejemplo:
@@ -236,7 +235,7 @@ Te da algo igual de importante:
 
 **persistencia de contexto**.
 
-Y eso en bug bounty vale mucho porque:
+Y eso en una auditoría vale mucho porque:
 - no repites trabajo
 - no olvidas endpoints
 - no mezclas outputs

@@ -53,7 +53,7 @@ n → siguiente
 
 ---
 
-## 5. Uso en bug bounty
+## 5. Uso en auditorías
 
 ### Notas
 ```bash

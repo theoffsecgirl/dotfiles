@@ -3,8 +3,7 @@
 # Ejecutar con: bats test/test_dotfiles-ref.bats
 #
 # dotfiles-ref.zsh cubre únicamente utilidades genéricas de este repo. El
-# pipeline de bug bounty (recon, hunt-ai, etc.) vive en el repo separado
-# bugbounty-toolkit y no tiene entradas aquí.
+# tooling de recon (hunt-ai, etc.) vive en otro repo y no tiene entradas aquí.
 
 setup() {
   REPO_ROOT="$(cd "$(dirname "$BATS_TEST_FILENAME")/.." && pwd)"
@@ -24,6 +23,6 @@ setup() {
   grep -q '"tmux-sessionizer"' "$DOTFILES_REF"
 }
 
-@test "dotfiles-ref.zsh no referencia comandos migrados a bugbounty-toolkit" {
+@test "dotfiles-ref.zsh no referencia comandos de recon migrados" {
   ! grep -qE '"(program-import-brief|scope-program|webmap|paramhunt-v2|hunt-ai|hunt-doctor|nmap-scope)"' "$DOTFILES_REF"
 }
