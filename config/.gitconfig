@@ -13,11 +13,24 @@
 [pull]
   rebase = true
 
+[rebase]
+  autoStash  = true   # pull --rebase con cambios sin commitear
+  updateRefs = true   # mueve ramas apiladas al rebasear
+
+[fetch]
+  prune = true        # borra ramas remotas que ya no existen
+
+[rerere]
+  enabled = true      # recuerda cómo resolviste un conflicto
+
+[commit]
+  verbose = true      # muestra el diff en el editor del commit
+
 [push]
   autoSetupRemote = true
 
 [merge]
-  conflictstyle = diff3
+  conflictstyle = zdiff3
 
 [diff]
   algorithm = histogram
@@ -45,5 +58,6 @@
 # Override por directorio — crea ~/.gitconfig.work con user.email de trabajo
 [includeIf "gitdir:~/work/"]
   path = ~/.gitconfig.work
+
 [credential]
-	helper = osxkeychain
+  helper = osxkeychain
