@@ -33,6 +33,13 @@ hook() {
   run hook 'git push -f'; [ "$status" -eq 2 ]
 }
 
+@test "bloquea variantes de push forzado (+refspec, -uf, git -C)" {
+  for c in 'git push origin +main' 'git push -uf origin main' \
+           'git -C ../repo push -f' 'git status && git push --force'; do
+    run hook "$c"; [ "$status" -eq 2 ]
+  done
+}
+
 @test "bloquea git reset --hard" {
   run hook 'git reset --hard HEAD~1'; [ "$status" -eq 2 ]
 }
@@ -43,7 +50,8 @@ hook() {
 
 @test "deja pasar comandos normales" {
   for c in 'rm archivo.txt' 'git push origin main' 'git push --force-with-lease' \
-           'git status' 'ls -rf' 'grep -rf patrones.txt .'; do
+           'git status' 'ls -rf' 'grep -rf patrones.txt .' \
+           'git push --follow-tags origin feature-fix' 'git -C ../repo push'; do
     run hook "$c"; [ "$status" -eq 0 ]
   done
 }

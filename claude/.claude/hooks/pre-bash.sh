@@ -11,25 +11,30 @@ cmd="$(jq -r '.tool_input.command // empty' 2>/dev/null)"
 block() { echo "BLOQUEADO por hook: $1" >&2; exit 2; }
 
 # 1) Comandos destructivos
-if printf '%s' "$cmd" | grep -Eq '(^|[;&|[:space:]])rm[[:space:]]+-[a-zA-Z]*([rR][a-zA-Z]*f|f[a-zA-Z]*[rR])'; then
+if grep -Eq '(^|[;&|[:space:]])rm[[:space:]]+-[a-zA-Z]*([rR][a-zA-Z]*f|f[a-zA-Z]*[rR])' <<<"$cmd"; then
   block "rm recursivo forzado. Pídeselo a Ari o mueve los archivos."
 fi
-if printf '%s' "$cmd" | grep -Eq 'git[[:space:]]+push([[:space:]].*)?[[:space:]](--force([[:space:]]|$)|-f([[:space:]]|$))'; then
-  block "git push --force. Pregunta antes (o usa --force-with-lease con permiso)."
-fi
-if printf '%s' "$cmd" | grep -Eq 'git[[:space:]]+reset[[:space:]]+--hard'; then
+# git push forzado: --force, -f (también combinado: -uf) o refspec con +
+# (git push origin +main). Cubre "git -C dir push". --force-with-lease pasa.
+while IFS= read -r seg; do
+  grep -Eq '(^|[[:space:]])git([[:space:]].*)?[[:space:]]push([[:space:]]|$)' <<<"$seg" || continue
+  if grep -Eq '[[:space:]](--force|-[a-zA-Z]*f[a-zA-Z]*|\+[^[:space:]]+)[[:space:]]' <<<" ${seg#*push} "; then
+    block "git push forzado. Pregunta antes (o usa --force-with-lease con permiso)."
+  fi
+done < <(tr ';&|' '\n' <<<"$cmd")
+if grep -Eq 'git[[:space:]]+reset[[:space:]]+--hard' <<<"$cmd"; then
   block "git reset --hard. Pregunta antes."
 fi
-if printf '%s' "$cmd" | grep -Eq '(curl|wget)[^|]*\|[[:space:]]*(sudo[[:space:]]+)?(ba|z)?sh'; then
+if grep -Eq '(curl|wget)[^|]*\|[[:space:]]*(sudo[[:space:]]+)?(ba|z)?sh' <<<"$cmd"; then
   block "descargar y ejecutar (curl|sh). Descarga, revisa y luego ejecuta."
 fi
 
 # 2) gitleaks antes de cada commit
-if printf '%s' "$cmd" | grep -Eq '(^|[;&|[:space:]])git[[:space:]]+commit'; then
+if grep -Eq '(^|[;&|[:space:]])git[[:space:]]+commit' <<<"$cmd"; then
   if ! command -v gitleaks >/dev/null 2>&1; then
     block "gitleaks no está instalado (brew install gitleaks). No se commitea sin escanear."
   fi
-  if gitleaks help 2>/dev/null | grep -Eq '^[[:space:]]+git[[:space:]]'; then
+  if grep -Eq '^[[:space:]]+git[[:space:]]' <<<"$(gitleaks help 2>/dev/null)"; then
     out="$(gitleaks git --pre-commit --staged --redact --no-banner 2>&1)"; rc=$?
   else
     out="$(gitleaks protect --staged --redact --no-banner 2>&1)"; rc=$?
