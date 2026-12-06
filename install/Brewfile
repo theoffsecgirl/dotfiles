@@ -29,7 +29,7 @@ brew "atuin"
 brew "shellcheck"
 brew "gitleaks"
 
-# ── Web / bug bounty (herramientas de sistema) ────────────────────────────────
+# ── Web (herramientas de sistema) ─────────────────────────────────────────────
 brew "nmap"
 brew "masscan"
 brew "ffuf"
@@ -55,7 +55,6 @@ brew "go"
 #   go install github.com/tomnomnom/assetfinder@latest
 #   go install github.com/d3mondev/puredns/v2@latest
 #
-# O usar install-go-tools desde theoffsecgirl/bugbounty-toolkit
 
 # ── Contenedores ─────────────────────────────────────────────────────────────
 brew "colima"
