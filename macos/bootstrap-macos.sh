@@ -25,7 +25,7 @@ if ! command -v stow >/dev/null 2>&1; then
   brew install stow
 fi
 
-# 3) Delega en el Makefile: brew bundle (install/Brewfile) + stow runcom/config/bin
+# 3) Delega en el Makefile: brew bundle (Brewfile) + stow runcom/config/bin
 echo "[*] Ejecutando make install..."
 cd "$DOTFILES_DIR"
 make install

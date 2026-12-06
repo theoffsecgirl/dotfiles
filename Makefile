@@ -1,11 +1,12 @@
-DOTFILES := $(shell pwd)
+DOTFILES := $(CURDIR)
 PACKAGES := runcom config bin claude
 
 .PHONY: install macos test update link clean edit help check-folding
 
-install: check-folding ## Enlaza runcom/config/bin con stow e instala dependencias (brew bundle)
+install: check-folding ## Enlaza runcom/config/bin/claude con stow e instala dependencias (brew bundle)
 	stow -v --no-folding --ignore='[^/]\.local$$' -t $(HOME) $(PACKAGES)
-	command -v brew >/dev/null 2>&1 && brew bundle --file=install/Brewfile || true
+	@if command -v brew >/dev/null 2>&1; then brew bundle --file=Brewfile; \
+	else echo "AVISO: brew no está instalado, salto brew bundle (usa make macos)"; fi
 
 macos: ## Bootstrap completo de una Mac nueva (Homebrew + make install)
 	bash macos/bootstrap-macos.sh

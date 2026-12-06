@@ -26,7 +26,7 @@ make install
 exec zsh
 ```
 
-`make install` ejecuta `stow -t $HOME runcom config bin` y `brew bundle --file=install/Brewfile`. Úsalo solo si Homebrew ya está instalado.
+`make install` ejecuta `stow -t $HOME runcom config bin claude` y `brew bundle --file=Brewfile`. Úsalo solo si Homebrew ya está instalado.
 
 Para simular los cambios de Stow sin aplicarlos:
 
@@ -120,11 +120,12 @@ make test
 ~/.dotfiles/
 ├── runcom/   # .zshrc, .zprofile
 ├── config/   # zsh/, nvim/, tmux/, ghostty/, git/
-├── install/  # Brewfile
+├── claude/   # ~/.claude (CLAUDE.md, agents, hooks)
 ├── macos/    # bootstrap-macos.sh
 ├── bin/      # utilidades genéricas (tmux-popup, tmux-sessionizer)
 ├── test/
 ├── docs/
+├── Brewfile
 └── Makefile
 ```
 

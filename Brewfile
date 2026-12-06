@@ -43,6 +43,8 @@ brew "go"
 brew "gobuster"
 # Fast and multi-purpose HTTP toolkit
 brew "httpx"
+# Tools and libraries to manipulate images (lo usa `theme wallpaper`)
+brew "imagemagick"
 # Lightweight and flexible command-line JSON processor
 brew "jq"
 # TCP port scanner, scans entire Internet in under 5 minutes
