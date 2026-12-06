@@ -27,10 +27,7 @@
       "format": "{#bright_black}────────────────────────────────────"
     },
     { "type": "os",       "key": "os" },
-    { "type": "kernel",   "key": "kernel" },
     { "type": "uptime",   "key": "uptime" },
-    { "type": "shell",    "key": "shell" },
-    { "type": "terminal", "key": "term" },
     { "type": "cpu",      "key": "cpu" },
     { "type": "memory",   "key": "ram" },
     { "type": "disk",     "key": "disk", "folders": "/" },

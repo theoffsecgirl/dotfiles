@@ -31,3 +31,21 @@ teardown() {
   "
   [ "$status" -eq 0 ]
 }
+
+# Carga load.zsh en una zsh interactiva con un fastfetch falso que imprime FF
+_open_terminal() {
+  mkdir -p "$TMP_HOME/bin"
+  printf '#!/bin/sh\necho FF\n' > "$TMP_HOME/bin/fastfetch"; chmod +x "$TMP_HOME/bin/fastfetch"
+  env -i HOME="$TMP_HOME" ZDOTDIR="$TMP_HOME" TERM=dumb PATH="$TMP_HOME/bin:/usr/bin:/bin" "$@" \
+    zsh -i -c "source '$TMP_HOME/.config/zsh/load.zsh'" 2>/dev/null
+}
+
+@test "fastfetch sale solo en la primera terminal de la jornada" {
+  run _open_terminal; [[ "$output" == *FF* ]]
+  run _open_terminal; [[ "$output" != *FF* ]]
+}
+
+@test "fastfetch no sale dentro de tmux ni del terminal de Neovim" {
+  run _open_terminal TMUX=/tmp/x;  [[ "$output" != *FF* ]]
+  run _open_terminal NVIM=/tmp/x;  [[ "$output" != *FF* ]]
+}

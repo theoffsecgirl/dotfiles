@@ -88,6 +88,7 @@ dotfiles-ref() {
   _bb_add "theme-preview"  "temas" 'theme preview mono-ink'
   _bb_add "theme-random"   "temas" 'theme random'
   _bb_add "theme-reset"    "temas" 'theme reset'
+  _bb_add "ff"             "temas" 'ff'
 
   # ─────────────────────────────────────────────────────────────
   content="${content#\\n}"

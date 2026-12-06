@@ -132,14 +132,24 @@ unset _entry _TOOL_COMPLETIONS
 # Local overrides (no se versiona)
 [[ -f "$HOME/.config/zsh/local.zsh" ]] && source "$HOME/.config/zsh/local.zsh"
 
-# Fastfetch al abrir una terminal nueva (solo shells interactivas, no en subshells/scripts)
-if [[ -o interactive ]] && command -v fastfetch >/dev/null 2>&1; then
+# Fastfetch: `ff` lo muestra cuando quieras (con los colores del tema)
+ff() {
   if [[ -n "${THEME_FASTFETCH_CONFIG:-}" && -f "$THEME_FASTFETCH_CONFIG" ]]; then
-    fastfetch -c "$THEME_FASTFETCH_CONFIG"
+    fastfetch -c "$THEME_FASTFETCH_CONFIG" "$@"
   else
-    fastfetch
+    fastfetch "$@"
   fi
+}
+# Solo sale solo en la primera terminal del día: no en cada pestaña, split,
+# panel de tmux ni en el terminal de Neovim.
+_ff_stamp="$HOME/.cache/zsh/fastfetch-day"
+if [[ -o interactive && -z "${TMUX:-}" && -z "${NVIM:-}" ]] \
+   && command -v fastfetch >/dev/null 2>&1 \
+   && [[ "$(<"$_ff_stamp" 2>/dev/null)" != "$(date +%F)" ]]; then
+  date +%F >| "$_ff_stamp"
+  ff
 fi
+unset _ff_stamp
 
 # zsh-syntax-highlighting al final para evitar interferencias con widgets/completions
 for _plugin in \
