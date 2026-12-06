@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Instalar zsh
         run: |
@@ -32,12 +32,31 @@ jobs:
           done
           exit "$fail"
 
+  shellcheck:
+    name: shellcheck (scripts bash)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Instalar shellcheck
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y shellcheck
+
+      # Solo ficheros versionados con shebang de bash (theme-wallpaper es Python)
+      - name: shellcheck
+        run: |
+          git ls-files bin/ claude/ macos/ \
+            | while read -r f; do head -1 "$f" | grep -q bash && echo "$f"; done \
+            | xargs shellcheck -S warning
+
   test:
     name: bats test/
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       # zsh es necesario porque test_zsh.bats corre `zsh -n` sobre los configs
       - name: Instalar zsh

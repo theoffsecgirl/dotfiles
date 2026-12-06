@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# La paleta (base, text, primary...) llega al hacer source del .theme.
+# shellcheck disable=SC2154
 # theme — selector de temas para la terminal · theoffsecgirl
 #
 # Un tema = un fichero ~/.config/themes/<nombre>.theme con la paleta.
