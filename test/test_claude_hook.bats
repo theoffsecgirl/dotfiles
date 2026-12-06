@@ -40,6 +40,29 @@ hook() {
   done
 }
 
+@test "bloquea push forzado con ruta absoluta, comillas, escapes y subshells" {
+  for c in '/usr/bin/git push -f' '/opt/homebrew/bin/git push --force origin main' \
+           "git push origin '+main'" 'git push "-f"' 'git push \-f' \
+           "sh -c 'git push -f'" 'bash -c "git push --force"' '(git push -f)' \
+           'echo $(git push -f)'; do
+    run hook "$c"; [ "$status" -eq 2 ] || { echo "no bloquea: $c"; false; }
+  done
+}
+
+@test "bloquea pushes que borran o reescriben el remoto" {
+  for c in 'git push --mirror' 'git push --delete origin rama' 'git push -d origin rama' \
+           'git push origin :main' 'git -c remote.origin.push=+refs/heads/*:refs/heads/* push'; do
+    run hook "$c"; [ "$status" -eq 2 ] || { echo "no bloquea: $c"; false; }
+  done
+}
+
+@test "deja pasar pushes normales" {
+  for c in 'git push origin HEAD:main' 'git push --set-upstream origin rama' \
+           'git push --dry-run' 'git push -u origin main'; do
+    run hook "$c"; [ "$status" -eq 0 ] || { echo "bloquea: $c"; false; }
+  done
+}
+
 @test "bloquea git reset --hard" {
   run hook 'git reset --hard HEAD~1'; [ "$status" -eq 2 ]
 }

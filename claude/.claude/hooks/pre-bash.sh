@@ -14,14 +14,19 @@ block() { echo "BLOQUEADO por hook: $1" >&2; exit 2; }
 if grep -Eq '(^|[;&|[:space:]])rm[[:space:]]+-[a-zA-Z]*([rR][a-zA-Z]*f|f[a-zA-Z]*[rR])' <<<"$cmd"; then
   block "rm recursivo forzado. Pídeselo a Ari o mueve los archivos."
 fi
-# git push forzado: --force, -f (también combinado: -uf) o refspec con +
-# (git push origin +main). Cubre "git -C dir push". --force-with-lease pasa.
+# git push destructivo: --force, -f (también combinado: -uf), --mirror,
+# --delete/-d, refspec con + o con : (borra la rama remota) y
+# -c remote.X.push=+... Cubre "git -C dir push", /ruta/a/git, comillas,
+# escapes y subshells (sh -c '...', (...), $(...)). --force-with-lease pasa.
+# Falla en modo seguro: un texto que mencione "git push -f" también se bloquea.
+norm="$(tr -d "\"'\\\\" <<<"$cmd")"
 while IFS= read -r seg; do
-  grep -Eq '(^|[[:space:]])git([[:space:]].*)?[[:space:]]push([[:space:]]|$)' <<<"$seg" || continue
-  if grep -Eq '[[:space:]](--force|-[a-zA-Z]*f[a-zA-Z]*|\+[^[:space:]]+)[[:space:]]' <<<" ${seg#*push} "; then
-    block "git push forzado. Pregunta antes (o usa --force-with-lease con permiso)."
+  grep -Eq '(^|[[:space:]/])git([[:space:]].*)?[[:space:]]push([[:space:]]|$)' <<<"$seg" || continue
+  if grep -Eq 'push=\+' <<<"$seg" \
+     || grep -Eq '[[:space:]](--force|--mirror|--delete|-[a-zA-Z]*[fd][a-zA-Z]*|[+:][^[:space:]]+)[[:space:]]' <<<" ${seg#*push} "; then
+    block "git push destructivo (forzado/borrado). Pregunta antes (o usa --force-with-lease con permiso)."
   fi
-done < <(tr ';&|' '\n' <<<"$cmd")
+done < <(tr ';&|()$`' '\n' <<<"$norm")
 if grep -Eq 'git[[:space:]]+reset[[:space:]]+--hard' <<<"$cmd"; then
   block "git reset --hard. Pregunta antes."
 fi
