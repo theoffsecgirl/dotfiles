@@ -94,13 +94,22 @@ theme reset              # back to neon-fuchsia
 | `soft-concrete` | Soft minimal: stone, taupe, soft rust and blue-grey |
 | `high-contrast` | Maximum legibility: pure black, white and bold primaries |
 | `paper-latte` | **Light**: cream paper, terracotta and mustard (daytime) |
+| `amber-crt` | Retro CRT: warm amber on near-black brown |
+| `phosphor-crt` | Retro CRT: green phosphor on black, amber for warnings |
+| `blood-moon` | Red team: crimson and blood red on black, gold accent |
+| `deep-ocean` | Abyssal: navy blue, bioluminescent turquoise and coral |
+| `synth-sunset` | Synthwave: sunset orange, hot pink and violet on indigo |
+| `mint-paper` | **Light**: mint paper, slate and petrol blue (daytime) |
 
 ### Gallery
 
 <table>
 <tr><td align="center"><img src="docs/themes/neon-fuchsia.png" width="420" alt="neon-fuchsia"><br><code>neon-fuchsia</code></td><td align="center"><img src="docs/themes/mono-ink.png" width="420" alt="mono-ink"><br><code>mono-ink</code></td></tr>
 <tr><td align="center"><img src="docs/themes/soft-concrete.png" width="420" alt="soft-concrete"><br><code>soft-concrete</code></td><td align="center"><img src="docs/themes/high-contrast.png" width="420" alt="high-contrast"><br><code>high-contrast</code></td></tr>
-<tr><td align="center"><img src="docs/themes/paper-latte.png" width="420" alt="paper-latte"><br><code>paper-latte</code></td><td></td></tr>
+<tr><td align="center"><img src="docs/themes/paper-latte.png" width="420" alt="paper-latte"><br><code>paper-latte</code></td><td align="center"><img src="docs/themes/amber-crt.png" width="420" alt="amber-crt"><br><code>amber-crt</code></td></tr>
+<tr><td align="center"><img src="docs/themes/blood-moon.png" width="420" alt="blood-moon"><br><code>blood-moon</code></td><td align="center"><img src="docs/themes/deep-ocean.png" width="420" alt="deep-ocean"><br><code>deep-ocean</code></td></tr>
+<tr><td align="center"><img src="docs/themes/mint-paper.png" width="420" alt="mint-paper"><br><code>mint-paper</code></td><td align="center"><img src="docs/themes/phosphor-crt.png" width="420" alt="phosphor-crt"><br><code>phosphor-crt</code></td></tr>
+<tr><td align="center"><img src="docs/themes/synth-sunset.png" width="420" alt="synth-sunset"><br><code>synth-sunset</code></td><td></td></tr>
 </table>
 
 The current terminal changes instantly; other Ghostty tabs pick it up with `Cmd+Shift+,`, Neovim on next launch. The choice lives in `~/.local/state/theme/` (outside the repo). To add a theme, copy any `config/.config/themes/*.theme` and edit the colors; regenerate the gallery images with `python3 docs/themes/gen-previews.py`.

@@ -94,13 +94,22 @@ theme reset              # volver a neon-fuchsia
 | `soft-concrete` | Minimal soft: piedra, topo, óxido suave y gris azulado |
 | `high-contrast` | Máxima legibilidad: negro puro, blanco y primarios intensos |
 | `paper-latte` | **Claro**: papel crema, terracota y mostaza (para el día) |
+| `amber-crt` | Retro CRT: ámbar cálido sobre marrón casi negro |
+| `phosphor-crt` | Retro CRT: fósforo verde sobre negro, ámbar para avisos |
+| `blood-moon` | Red team: carmesí y rojo sangre sobre negro, acento dorado |
+| `deep-ocean` | Abisal: azul marino, turquesa bioluminiscente y coral |
+| `synth-sunset` | Synthwave: naranja atardecer, rosa caliente y violeta sobre índigo |
+| `mint-paper` | **Claro**: papel menta, pizarra y azul petróleo (para el día) |
 
 ### Galería
 
 <table>
 <tr><td align="center"><img src="docs/themes/neon-fuchsia.png" width="420" alt="neon-fuchsia"><br><code>neon-fuchsia</code></td><td align="center"><img src="docs/themes/mono-ink.png" width="420" alt="mono-ink"><br><code>mono-ink</code></td></tr>
 <tr><td align="center"><img src="docs/themes/soft-concrete.png" width="420" alt="soft-concrete"><br><code>soft-concrete</code></td><td align="center"><img src="docs/themes/high-contrast.png" width="420" alt="high-contrast"><br><code>high-contrast</code></td></tr>
-<tr><td align="center"><img src="docs/themes/paper-latte.png" width="420" alt="paper-latte"><br><code>paper-latte</code></td><td></td></tr>
+<tr><td align="center"><img src="docs/themes/paper-latte.png" width="420" alt="paper-latte"><br><code>paper-latte</code></td><td align="center"><img src="docs/themes/amber-crt.png" width="420" alt="amber-crt"><br><code>amber-crt</code></td></tr>
+<tr><td align="center"><img src="docs/themes/blood-moon.png" width="420" alt="blood-moon"><br><code>blood-moon</code></td><td align="center"><img src="docs/themes/deep-ocean.png" width="420" alt="deep-ocean"><br><code>deep-ocean</code></td></tr>
+<tr><td align="center"><img src="docs/themes/mint-paper.png" width="420" alt="mint-paper"><br><code>mint-paper</code></td><td align="center"><img src="docs/themes/phosphor-crt.png" width="420" alt="phosphor-crt"><br><code>phosphor-crt</code></td></tr>
+<tr><td align="center"><img src="docs/themes/synth-sunset.png" width="420" alt="synth-sunset"><br><code>synth-sunset</code></td><td></td></tr>
 </table>
 
 La terminal actual cambia al momento; en el resto de pestañas de Ghostty pulsa `Cmd+Shift+,` y Neovim lo coge al reabrirlo. La elección se guarda en `~/.local/state/theme/` (fuera del repo).

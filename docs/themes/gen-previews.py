@@ -4,7 +4,8 @@
 Uso (desde la raíz del repo):
     pip install cairosvg            # una vez
     python3 docs/themes/gen-previews.py
-Necesita la fuente JetBrains Mono instalada. Vuelve a ejecutarlo cuando añadas
+Necesita JetBrainsMono Nerd Font (cask del Brewfile); cairosvg solo usa la
+primera familia de FONT. Vuelve a ejecutarlo cuando añadas
 o cambies un tema en config/.config/themes/. Sin cairosvg deja los .svg.
 """
 import html
@@ -17,7 +18,7 @@ OUT = ROOT / "docs/themes"
 
 W, H = 620, 185
 LX = 28
-FONT = "'JetBrains Mono','JetBrainsMono Nerd Font','SF Mono',Menlo,Consolas,monospace"
+FONT = "'JetBrainsMono Nerd Font Mono','JetBrains Mono','SF Mono',Menlo,Consolas,monospace"
 
 
 def load(path):
