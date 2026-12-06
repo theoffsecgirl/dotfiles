@@ -1,27 +1,4 @@
 {
-  "model": "claude-mythos-5-2",
-  "enabledPlugins": {
-    "replica-skill@replica-skill": true,
-    "fullstack-dev-skills@fullstack-dev-skills": true
-  },
-  "extraKnownMarketplaces": {
-    "replica-skill": {
-      "source": {
-        "source": "github",
-        "repo": "Jakeschincariol/replica-skill"
-      }
-    },
-    "fullstack-dev-skills": {
-      "source": {
-        "source": "github",
-        "repo": "jeffallan/claude-skills"
-      }
-    }
-  },
-  "tui": "fullscreen",
-  "skipDangerousModePermissionPrompt": true,
-  "theme": "auto",
-  "switchModelsOnFlag": true,
   "permissions": {
     "allow": [
       "Bash(git status:*)",
@@ -71,5 +48,27 @@
         ]
       }
     ]
-  }
+  },
+  "enabledPlugins": {
+    "replica-skill@replica-skill": true,
+    "fullstack-dev-skills@fullstack-dev-skills": true
+  },
+  "extraKnownMarketplaces": {
+    "replica-skill": {
+      "source": {
+        "source": "github",
+        "repo": "Jakeschincariol/replica-skill"
+      }
+    },
+    "fullstack-dev-skills": {
+      "source": {
+        "source": "github",
+        "repo": "jeffallan/claude-skills"
+      }
+    }
+  },
+  "tui": "fullscreen",
+  "skipDangerousModePermissionPrompt": true,
+  "theme": "auto",
+  "switchModelsOnFlag": true
 }
