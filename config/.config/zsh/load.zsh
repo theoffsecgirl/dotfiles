@@ -83,7 +83,9 @@ _cached_init() {
   local bin cache="$HOME/.cache/zsh/init-${tool}.zsh"
   bin="$(command -v "$tool")" || return 0
   if [[ ! -s "$cache" || "$cache" -ot "$bin" ]]; then
-    "$@" >| "$cache" 2>/dev/null || { rm -f "$cache"; return 0; }
+    # tmp + mv: otra shell abierta a la vez nunca lee un fichero a medias
+    "$@" >| "$cache.$$" 2>/dev/null && mv -f "$cache.$$" "$cache" \
+      || { rm -f "$cache.$$"; return 0; }
   fi
   source "$cache"
 }
@@ -126,7 +128,8 @@ _load_tool_completion() {
   local cache="$HOME/.cache/zsh/_${tool}"
   command -v "$tool" >/dev/null 2>&1 || return 0
   if [[ ! -f "$cache" || "$cache" -ot "$(command -v "$tool")" ]]; then
-    eval "$gencmd" > "$cache" 2>/dev/null || rm -f "$cache"
+    eval "$gencmd" >| "$cache.$$" 2>/dev/null && mv -f "$cache.$$" "$cache" \
+      || rm -f "$cache.$$"
   fi
   [[ -f "$cache" ]] && source "$cache"
 }
