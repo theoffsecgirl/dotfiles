@@ -75,6 +75,19 @@ fi
 # starship/fastfetch del tema elegido. Debe ir antes de `starship init`.
 [[ -f "$HOME/.config/zsh/theme.zsh" ]] && source "$HOME/.config/zsh/theme.zsh"
 
+# Caché de los `<tool> init zsh`: evita lanzar un proceso por herramienta en
+# cada terminal. Se regenera solo si el binario es más nuevo (brew upgrade).
+# Forzar: rm ~/.cache/zsh/init-*.zsh
+_cached_init() {
+  local tool="$1"; shift
+  local bin cache="$HOME/.cache/zsh/init-${tool}.zsh"
+  bin="$(command -v "$tool")" || return 0
+  if [[ ! -s "$cache" || "$cache" -ot "$bin" ]]; then
+    "$@" >| "$cache" 2>/dev/null || { rm -f "$cache"; return 0; }
+  fi
+  source "$cache"
+}
+
 # Autosuggestions primero
 for _plugin in \
   "$BREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh" \
@@ -88,20 +101,16 @@ unset _plugin
 # Prompt
 if command -v starship >/dev/null 2>&1; then
   export STARSHIP_LOG=error
-  eval "$(starship init zsh)"
+  _cached_init starship starship init zsh
 fi
 
 [[ -f "$HOME/.config/zsh/aliases-builtin.zsh" ]] && source "$HOME/.config/zsh/aliases-builtin.zsh"
 
 # zoxide — navegación inteligente de directorios
-if command -v zoxide >/dev/null 2>&1; then
-  eval "$(zoxide init zsh)"
-fi
+_cached_init zoxide zoxide init zsh
 
 # atuin — historial avanzado con búsqueda semántica
-if command -v atuin >/dev/null 2>&1; then
-  eval "$(atuin init zsh)"
-fi
+_cached_init atuin atuin init zsh
 
 # Completions dinámicas — añadir entradas en el array para extender
 # Formato: "herramienta:comando que genera la completion zsh"
