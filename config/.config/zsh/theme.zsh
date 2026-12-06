@@ -17,7 +17,7 @@ theme() {
 # Autocompletado: subcomandos + nombres de tema
 _theme_complete() {
   local -a subcmds names
-  subcmds=(list current preview random reset set help)
+  subcmds=(list current preview random reset set wallpaper help)
   names=(${(f)"$(command theme names 2>/dev/null)"})
   if (( CURRENT == 2 )); then
     compadd -a names subcmds

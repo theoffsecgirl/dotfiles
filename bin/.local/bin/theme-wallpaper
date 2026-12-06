@@ -1,0 +1,293 @@
+#!/usr/bin/env python3
+"""theme-wallpaper — genera un tema de `theme` a partir del fondo de pantalla.
+
+Saca los colores dominantes de la imagen (ImageMagick) y construye una paleta
+completa con contraste legible: fondo y grises teñidos con el tono dominante,
+acentos con los colores más vivos del fondo y ANSI adaptados a esos tonos.
+
+Uso:
+  theme-wallpaper [--dark | --light | --auto] [imagen]
+
+  Sin imagen usa el fondo de escritorio actual de macOS.
+  --dark   (por defecto) tema oscuro
+  --light  tema claro
+  --auto   claro u oscuro según lo luminoso que sea el fondo
+
+Escribe ~/.config/themes/wallpaper.theme (fichero local, fuera del repo).
+Normalmente se usa a través de `theme wallpaper`, que además lo aplica.
+"""
+
+import argparse
+import colorsys
+import os
+import re
+import shutil
+import subprocess
+import sys
+
+HUE_SNAP = 28  # grados: un tono del fondo "tiñe" un color ANSI si está así de cerca
+
+
+def die(msg):
+    print(f"theme-wallpaper: {msg}", file=sys.stderr)
+    sys.exit(1)
+
+
+def current_wallpaper():
+    try:
+        out = subprocess.run(
+            ["osascript", "-e",
+             'tell application "System Events" to get picture of current desktop'],
+            capture_output=True, text=True, check=True, timeout=10,
+        ).stdout.strip()
+    except (subprocess.SubprocessError, FileNotFoundError):
+        die("no he podido leer el fondo de escritorio (pasa la imagen como argumento)")
+    if not out or not os.path.isfile(out):
+        die(f"el fondo actual no es un fichero de imagen legible: {out or '(vacío)'}\n"
+            "  (los fondos dinámicos de macOS no valen: pasa una imagen como argumento)")
+    return out
+
+
+def extract_palette(img, n=16):
+    """[(peso, (r, g, b))] en 0..1, de más a menos frecuente."""
+    if not shutil.which("magick"):
+        die("falta ImageMagick (brew install imagemagick)")
+    try:
+        out = subprocess.run(
+            ["magick", img, "-resize", "200x200", "-colors", str(n),
+             "-format", "%c", "histogram:info:-"],
+            capture_output=True, text=True, check=True, timeout=60,
+        ).stdout
+    except subprocess.CalledProcessError as e:
+        die(f"ImageMagick no ha podido leer la imagen: {e.stderr.strip()[:200]}")
+    cols = []
+    for line in out.splitlines():
+        m = re.search(r"^\s*(\d+):.*?#([0-9A-Fa-f]{6})", line)
+        if m:
+            h = m.group(2)
+            rgb = tuple(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+            cols.append((int(m.group(1)), rgb))
+    if not cols:
+        die("no he sacado ningún color de la imagen")
+    total = sum(c for c, _ in cols)
+    return sorted(((c / total, rgb) for c, rgb in cols), reverse=True)
+
+
+# ── Color ────────────────────────────────────────────────────────────────────
+
+def hls(h_deg, l, s):
+    r, g, b = colorsys.hls_to_rgb((h_deg % 360) / 360, clamp(l), clamp(s))
+    return (r, g, b)
+
+
+def to_hls(rgb):
+    h, l, s = colorsys.rgb_to_hls(*rgb)
+    return h * 360, l, s
+
+
+def clamp(x, lo=0.0, hi=1.0):
+    return max(lo, min(hi, x))
+
+
+def hexc(rgb):
+    return "#" + "".join(f"{round(clamp(c) * 255):02x}" for c in rgb)
+
+
+def luminance(rgb):
+    def lin(c):
+        return c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = (lin(c) for c in rgb)
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def contrast(a, b):
+    la, lb = sorted((luminance(a), luminance(b)), reverse=True)
+    return (la + 0.05) / (lb + 0.05)
+
+
+def ensure_contrast(rgb, bg, target, light_bg):
+    """Aclara (fondo oscuro) u oscurece (fondo claro) hasta llegar al contraste."""
+    h, l, s = to_hls(rgb)
+    step = -0.02 if light_bg else 0.02
+    while contrast(hls(h, l, s), bg) < target and 0.02 < l < 0.98:
+        l += step
+    return hls(h, l, s)
+
+
+def hue_dist(a, b):
+    d = abs(a - b) % 360
+    return min(d, 360 - d)
+
+
+# ── Construcción del tema ────────────────────────────────────────────────────
+
+def build(pal, light):
+    # Tono dominante del fondo (el color que más superficie ocupa)
+    dom_h, _, dom_s = to_hls(pal[0][1])
+    tint = min(dom_s, 0.35)
+
+    # Candidatos a acento: colores con algo de saturación y sin ser casi negro/blanco
+    cands = []
+    for w, rgb in pal:
+        h, l, s = to_hls(rgb)
+        if s > 0.18 and 0.12 < l < 0.9:
+            cands.append((w ** 0.5 * s, h, s))
+    cands.sort(reverse=True)
+    picked = []
+    for _, h, s in cands:
+        if all(hue_dist(h, p[0]) >= 30 for p in picked):
+            picked.append((h, s))
+        if len(picked) == 4:
+            break
+    if not picked:  # fondo en escala de grises: acentos a partir de un tono neutro
+        picked = [(dom_h if dom_s > 0.05 else 330, 0.6)]
+    while len(picked) < 4:  # completar rotando el tono del principal
+        h0, s0 = picked[0]
+        picked.append(((h0 + (60, 180, -60)[len(picked) - 1]) % 360, s0))
+    hues = [h for h, _ in picked]
+
+    if light:
+        base = hls(dom_h, 0.95, tint * 0.6)
+        mantle, crust = hls(dom_h, 0.92, tint * 0.6), hls(dom_h, 0.89, tint * 0.6)
+        surf = [hls(dom_h, l, tint * 0.5) for l in (0.87, 0.82, 0.76)]
+        over = [hls(dom_h, l, 0.12) for l in (0.58, 0.50, 0.43)]
+        sub = [hls(dom_h, l, 0.15) for l in (0.33, 0.27)]
+        text = hls(dom_h, 0.21, 0.18)
+        bright = hls(dom_h, 0.10, 0.2)
+        acc_l, ansi_l, ansi_bl = 0.40, 0.38, 0.46
+        sel = hls(hues[0], 0.82, 0.45)
+    else:
+        base = hls(dom_h, 0.07, tint)
+        mantle, crust = hls(dom_h, 0.05, tint), hls(dom_h, 0.035, tint)
+        surf = [hls(dom_h, l, tint * 0.9) for l in (0.13, 0.17, 0.23)]
+        over = [hls(dom_h, l, 0.15) for l in (0.42, 0.50, 0.58)]
+        sub = [hls(dom_h, l, 0.22) for l in (0.72, 0.80)]
+        text = hls(dom_h, 0.89, 0.25)
+        bright = hls(dom_h, 0.97, 0.2)
+        acc_l, ansi_l, ansi_bl = 0.66, 0.64, 0.74
+        sel = hls(hues[0], 0.24, 0.45)
+
+    def accent(h, s):
+        return ensure_contrast(hls(h, acc_l, clamp(max(s, 0.55), 0.55, 0.9)), base, 4.5, light)
+
+    def tinted(target_h, l, s=0.68, min_contrast=4.0):
+        """Color con tono 'canónico' (rojo, verde…) atraído al tono del fondo más cercano."""
+        # Se mueve a medio camino (no del todo) para teñir sin que dos colores
+        # distintos (p. ej. melocotón y amarillo) acaben siendo el mismo.
+        near = min(hues, key=lambda h: hue_dist(h, target_h))
+        if hue_dist(near, target_h) <= HUE_SNAP:
+            d = ((near - target_h + 180) % 360) - 180
+            target_h = (target_h + d / 2) % 360
+        return ensure_contrast(hls(target_h, l, s), base, min_contrast, light)
+
+    t = {}
+    # sub[1] es siempre el más cercano al texto (más claro en oscuro, más oscuro en claro)
+    t["text"], t["subtext1"], t["subtext0"] = text, sub[1], sub[0]
+    t["overlay2"], t["overlay1"], t["overlay0"] = over[2], over[1], over[0]
+    t["surface2"], t["surface1"], t["surface0"] = surf[2], surf[1], surf[0]
+    t["base"], t["mantle"], t["crust"] = base, mantle, crust
+
+    t["primary"] = accent(*picked[0])
+    t["secondary"] = accent(*picked[1])
+    t["accent"] = accent(*picked[2])
+    t["extra"] = accent(*picked[3])
+    t["selection"], t["cursor"] = sel, t["primary"]
+
+    # Nombres estilo Catppuccin (Neovim)
+    for name, h, l, s in (
+        ("rosewater", 10, acc_l + 0.12, 0.55), ("flamingo", 0, acc_l + 0.08, 0.6),
+        ("pink", 320, acc_l, 0.7), ("mauve", 275, acc_l, 0.65),
+        ("red", 355, acc_l - 0.02, 0.75), ("maroon", 350, acc_l + 0.05, 0.6),
+        ("peach", 25, acc_l, 0.75), ("yellow", 45, acc_l, 0.75),
+        ("green", 135, acc_l - 0.04, 0.55), ("teal", 170, acc_l - 0.02, 0.55),
+        ("sky", 195, acc_l, 0.65), ("sapphire", 205, acc_l - 0.03, 0.6),
+        ("blue", 222, acc_l, 0.65), ("lavender", 240, acc_l + 0.08, 0.6),
+    ):
+        t[name] = tinted(h, l, s, 3.0)
+
+    # ANSI: 1 rojo, 2 verde, 3 amarillo, 4 azul, 5 magenta, 6 cian
+    ansi_h = {1: 355, 2: 135, 3: 45, 4: 222, 5: 305, 6: 185}
+    for i, h in ansi_h.items():
+        t[f"c{i}"] = tinted(h, ansi_l)
+        # En claro, exigir menos a los "brillantes" para que no acaben iguales que los normales
+        t[f"c{i + 8}"] = tinted(h, ansi_bl, min_contrast=3.0 if light else 4.0)
+    if light:
+        t["c0"], t["c7"], t["c8"], t["c15"] = text, surf[1], over[0], hls(dom_h, 0.985, 0.2)
+    else:
+        t["c0"], t["c7"], t["c8"], t["c15"] = surf[1], sub[0], over[0], bright
+    t["bright"] = bright
+    return t
+
+
+def write_theme(path, t, light, src):
+    name = os.path.basename(src)
+    H = {k: hexc(v) for k, v in t.items()}
+    mode = 'THEME_MODE="light"\n' if light else ""
+    body = f"""# Wallpaper — generado por `theme-wallpaper` a partir de:
+#   {src}
+# No editar a mano: se regenera con `theme wallpaper`.
+
+THEME_DESC="Del fondo de pantalla ({name[:40]})"
+{mode}bright="{H['bright']}"
+
+text="{H['text']}"; subtext1="{H['subtext1']}"; subtext0="{H['subtext0']}"
+overlay2="{H['overlay2']}"; overlay1="{H['overlay1']}"; overlay0="{H['overlay0']}"
+surface2="{H['surface2']}"; surface1="{H['surface1']}"; surface0="{H['surface0']}"
+base="{H['base']}"; mantle="{H['mantle']}"; crust="{H['crust']}"
+
+rosewater="{H['rosewater']}"; flamingo="{H['flamingo']}"; pink="{H['pink']}"; mauve="{H['mauve']}"
+red="{H['red']}"; maroon="{H['maroon']}"; peach="{H['peach']}"; yellow="{H['yellow']}"
+green="{H['green']}"; teal="{H['teal']}"; sky="{H['sky']}"; sapphire="{H['sapphire']}"
+blue="{H['blue']}"; lavender="{H['lavender']}"
+
+primary="{H['primary']}"
+secondary="{H['secondary']}"
+accent="{H['accent']}"
+extra="{H['extra']}"
+
+selection="{H['selection']}"
+cursor="{H['cursor']}"
+
+"""
+    for row in (range(0, 4), range(4, 8), range(8, 12), range(12, 16)):
+        body += "  ".join(f'c{i}="{H[f"c{i}"]}";' for i in row) + "\n"
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w") as f:
+        f.write(body)
+    os.replace(tmp, path)
+
+
+def main():
+    ap = argparse.ArgumentParser(add_help=False)
+    g = ap.add_mutually_exclusive_group()
+    g.add_argument("--dark", action="store_const", const="dark", dest="mode")
+    g.add_argument("--light", action="store_const", const="light", dest="mode")
+    g.add_argument("--auto", action="store_const", const="auto", dest="mode")
+    ap.add_argument("-h", "--help", action="store_true")
+    ap.add_argument("image", nargs="?")
+    a = ap.parse_args()
+    if a.help:
+        print(__doc__.strip())
+        return
+
+    img = os.path.expanduser(a.image) if a.image else current_wallpaper()
+    if not os.path.isfile(img):
+        die(f"no existe la imagen: {img}")
+    pal = extract_palette(img)
+
+    mode = a.mode or "dark"
+    if mode == "auto":
+        avg = sum(w * luminance(rgb) for w, rgb in pal)
+        mode = "light" if avg > 0.45 else "dark"
+    light = mode == "light"
+
+    themes_dir = os.environ.get("THEMES_DIR") or os.path.join(
+        os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config"), "themes")
+    out = os.path.join(themes_dir, "wallpaper.theme")
+    write_theme(out, build(pal, light), light, img)
+    print(f"tema '{mode}' generado: {out}")
+
+
+if __name__ == "__main__":
+    main()

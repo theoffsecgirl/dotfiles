@@ -68,6 +68,8 @@ brew "python@3.12"
 
 # ── Info de sistema al abrir terminal ──────────────────────────────────────────
 brew "fastfetch"
+# `theme wallpaper` saca la paleta del fondo de pantalla con ImageMagick
+brew "imagemagick"
 
 # ── Fuentes (Nerd Font para iconos en eza/starship/etc.) ──────────────────────
 cask "font-jetbrains-mono-nerd-font"

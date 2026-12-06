@@ -15,6 +15,8 @@
 #   theme preview <nom>   muestra la paleta y un prompt de ejemplo
 #   theme random          aplica uno al azar (distinto del actual)
 #   theme reset           vuelve a neon-fuchsia
+#   theme wallpaper [--light|--auto] [imagen]
+#                         genera y aplica un tema con los colores del fondo
 #
 # Compatible con el bash 3.2 de macOS (sin arrays asociativos).
 
@@ -282,7 +284,13 @@ cmd_random() {
   apply_theme "$pick"
 }
 
-usage() { sed -n '2,20s/^# \{0,1\}//p' "$0"; }
+cmd_wallpaper() {
+  command -v theme-wallpaper >/dev/null 2>&1 || die "falta theme-wallpaper en el PATH (¿make link?)"
+  THEMES_DIR="$THEMES_DIR" theme-wallpaper "$@"
+  apply_theme wallpaper
+}
+
+usage() { sed -n '2,22s/^# \{0,1\}//p' "$0"; }
 
 main() {
   local cmd="${1:-pick}"
@@ -295,6 +303,7 @@ main() {
     preview|show)    preview_theme "${2:-$(current_name)}" ;;
     random)          cmd_random ;;
     reset)           apply_theme "$DEFAULT_THEME" ;;
+    wallpaper|wall)  shift; cmd_wallpaper "$@" ;;
     -h|--help|help)  usage ;;
     *)               apply_theme "$cmd" ;;
   esac
