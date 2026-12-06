@@ -1,6 +1,7 @@
 # ~/.zshrc (gestionado por stow desde theoffsecgirl/dotfiles)
 # Toda la configuración real vive en ~/.config/zsh/load.zsh
-# Este archivo es mínimo por diseño.
+# Este archivo es mínimo por diseño: lo que añadan instaladores
+# (Docker, bun, etc.) va a ~/.config/zsh/local.zsh, no aquí.
 
 setopt INTERACTIVE_COMMENTS
 
@@ -10,11 +11,12 @@ if [[ -f "$HOME/.config/zsh/load.zsh" ]]; then
   source "$HOME/.config/zsh/load.zsh"
 fi
 
-# ── bun ──────────────────────────────────────────────────────────────────────
-# bun install manager — mantenido aquí porque lo genera bun automáticamente
-export BUN_INSTALL="$HOME/.bun"
-export PATH="$BUN_INSTALL/bin:$PATH"
-[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
+# ── bun (solo si está instalado) ─────────────────────────────────────────────
+if [[ -d "$HOME/.bun" ]]; then
+  export BUN_INSTALL="$HOME/.bun"
+  path=("$BUN_INSTALL/bin" $path)
+  [[ -s "$BUN_INSTALL/_bun" ]] && source "$BUN_INSTALL/_bun"
+fi
 
 # ── Firefox profiles (más perfiles en ~/.config/zsh/local.zsh) ────────────────
 _FF='/Applications/Firefox Developer Edition.app/Contents/MacOS/firefox'
@@ -22,10 +24,3 @@ if [[ -x "$_FF" ]]; then
   alias fflabs="'$_FF' -P Labs -no-remote"
 fi
 unset _FF
-alias graphw00f="python3 $HOME/tools/ext/graphw00f/main.py"
-alias graphql-cop="python3 $HOME/tools/ext/graphql-cop/graphql-cop.py"
-# The following lines have been added by Docker Desktop to enable Docker CLI completions.
-fpath=(/Users/theoffsecgirl/.docker/completions $fpath)
-autoload -Uz compinit
-(( ${+_comps[docker]} )) || compinit
-# End of Docker CLI completions
