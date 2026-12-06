@@ -9,6 +9,22 @@ macos-option-as-alt = true
 # Las sesiones se guardan/restauran a mano con tmux-resurrect.
 window-save-state = never
 
+# Tamaño inicial de cada ventana nueva (en celdas, no píxeles).
+# Si es mayor que la pantalla, Ghostty lo recorta.
+window-width = 130
+window-height = 38
+
+# Cerrar pestañas/ventanas sin preguntar (lo importante vive en tmux)
+confirm-close-surface = false
+
+# Quick terminal: ctrl+` la despliega desde arriba en cualquier app.
+# (cmd+` no: es el atajo de macOS para cambiar de ventana dentro de una app)
+# Requiere dar a Ghostty permiso de Accesibilidad la primera vez.
+keybind = global:ctrl+grave_accent=toggle_quick_terminal
+quick-terminal-position = top
+quick-terminal-size = 40%
+quick-terminal-autohide = true
+
 # Comodidad visual
 window-padding-x = 12
 window-padding-y = 10

@@ -12,7 +12,7 @@ brew install --cask ghostty
 
 ```bash
 cd ~/.dotfiles
-stow -t "$HOME" ghostty
+make link   # va en el paquete stow "config"
 ```
 
 ## Font (recomendada)
@@ -29,19 +29,22 @@ font-family = "SF Mono"
 
 ## Keybinds
 
+Son los de Ghostty por defecto en macOS, salvo la quick terminal (ver `config`).
+
 ### Básicos
 - `Cmd+T` - nueva tab
-- `Cmd+W` - cerrar tab
-- `Cmd+N` - nueva ventana
-- `Cmd+H` - nueva tab en ~/hunting
+- `Cmd+W` - cerrar tab/split (sin confirmación: `confirm-close-surface = false`)
+- `Cmd+N` - nueva ventana (130×38 celdas)
+- `` Ctrl+` `` - quick terminal desplegable, global (pide permiso de Accesibilidad)
 
 ### Splits
-- `Ctrl+Shift+\` - split vertical
-- `Ctrl+Shift+-` - split horizontal
+- `Cmd+D` - split a la derecha
+- `Cmd+Shift+D` - split abajo
+- `Cmd+[` / `Cmd+]` - split anterior / siguiente
 
 ### Clipboard
-- `Ctrl+Shift+C` - copiar
-- `Ctrl+Shift+V` - pegar
+- `Cmd+C` - copiar (además `copy-on-select = true`)
+- `Cmd+V` - pegar
 
 ## Theme
 
