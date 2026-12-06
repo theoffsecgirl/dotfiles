@@ -64,3 +64,6 @@ bin/.local/state/
 bin/.local/bin/claude
 bin/.local/bin/caido-mcp-server
 config/.config/configstore/
+
+# Ajustes locales de Claude Code por repo (permisos de esta máquina)
+.claude/settings.local.json
