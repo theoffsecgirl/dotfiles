@@ -1,0 +1,27 @@
+# Amber CRT — terminal de fósforo ámbar
+# Marrón casi negro y toda la gama del ámbar; cian apagado como contraste.
+
+THEME_DESC="Retro CRT: ámbar cálido sobre marrón casi negro"
+
+text="#ffd9a0";     subtext1="#f2c588"; subtext0="#dcac6e"
+overlay2="#c29256"; overlay1="#a37842"; overlay0="#855f32"
+surface2="#5a3d1c"; surface1="#432c13"; surface0="#2e1d0b"
+base="#0d0803";     mantle="#0a0602";   crust="#060401"
+
+rosewater="#ffe2bd"; flamingo="#ffcf99"; pink="#ff9e6b";     mauve="#ffb870"
+red="#ff5a3c";       maroon="#e0764d";   peach="#ff9a2e";    yellow="#ffc23d"
+green="#c7d65c";     teal="#7fc9b0";     sky="#6fc3d6";      sapphire="#5aa8c2"
+blue="#7f9fd1";      lavender="#d9b8a0"
+
+primary="#ffb000"    # ámbar
+secondary="#ffd080"  # ámbar claro
+accent="#6fc3d6"     # cian apagado
+extra="#ff7a3c"      # naranja quemado
+
+selection="#5a3a10"
+cursor="#ffb000"
+
+c0="#1f1407";  c1="#ff5a3c";  c2="#c7d65c";  c3="#ffb000"
+c4="#7f9fd1";  c5="#ff9e6b";  c6="#7fc9b0";  c7="#f2c588"
+c8="#5a3d1c";  c9="#ff7f5f";  c10="#dbe68a"; c11="#ffd080"
+c12="#a3bde6"; c13="#ffbf99"; c14="#a6e0cc"; c15="#fff1db"

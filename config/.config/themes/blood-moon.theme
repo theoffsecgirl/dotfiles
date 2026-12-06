@@ -1,0 +1,27 @@
+# Blood Moon — red team
+# Negro rojizo, carmesí, rojo sangre y hueso; dorado viejo como acento.
+
+THEME_DESC="Red team: carmesí y rojo sangre sobre negro, acento dorado"
+
+text="#f0dcd6";     subtext1="#ddc2bb"; subtext0="#c7a69e"
+overlay2="#ad8a82"; overlay1="#917068"; overlay0="#765650"
+surface2="#4d2a2a"; surface1="#3a1d1f"; surface0="#2a1316"
+base="#0c0506";     mantle="#090304";   crust="#050102"
+
+rosewater="#ffc9c2"; flamingo="#ff9e94"; pink="#ff6b8a";     mauve="#d46b9e"
+red="#ff2a3d";       maroon="#c41e3a";   peach="#ff7a4d";    yellow="#e6b450"
+green="#9ccf6b";     teal="#6bb8a8";     sky="#7aa8cc";      sapphire="#6b8fcc"
+blue="#8a7fd4";      lavender="#c9a3c9"
+
+primary="#e0182d"    # carmesí
+secondary="#ff6b6b"  # rojo claro
+accent="#e6b450"     # dorado viejo
+extra="#d46b9e"      # vino
+
+selection="#5a1520"
+cursor="#e0182d"
+
+c0="#1f0d10";  c1="#ff2a3d";  c2="#9ccf6b";  c3="#e6b450"
+c4="#6b8fcc";  c5="#d46b9e";  c6="#6bb8a8";  c7="#ddc2bb"
+c8="#5a3236";  c9="#ff5c6b";  c10="#bde69a"; c11="#f2cf85"
+c12="#9cb3e6"; c13="#e699bf"; c14="#99d6c9"; c15="#fff2ef"

@@ -1,0 +1,27 @@
+# Synth Sunset — atardecer synthwave
+# Índigo noche, naranja puesta de sol, rosa caliente y violeta.
+
+THEME_DESC="Synthwave: naranja atardecer, rosa caliente y violeta sobre índigo"
+
+text="#f7e4f0";     subtext1="#e3c9dc"; subtext0="#cdaec6"
+overlay2="#b393ae"; overlay1="#977894"; overlay0="#7b5e79"
+surface2="#4a2f5c"; surface1="#382248"; surface0="#281835"
+base="#120a1c";     mantle="#0d0715";   crust="#08040e"
+
+rosewater="#ffd6e0"; flamingo="#ffb0c8"; pink="#ff4fa3";     mauve="#c76bff"
+red="#ff3d6e";       maroon="#ff6b8f";   peach="#ff8a3d";    yellow="#ffd23d"
+green="#6bffb0";     teal="#4de6e6";     sky="#4dc3ff";      sapphire="#6b9fff"
+blue="#7f6bff";      lavender="#b8a3ff"
+
+primary="#ff8a3d"    # sol
+secondary="#ff4fa3"  # rosa caliente
+accent="#4de6e6"     # neón cian
+extra="#c76bff"      # violeta
+
+selection="#5a2659"
+cursor="#ff8a3d"
+
+c0="#22142e";  c1="#ff3d6e";  c2="#6bffb0";  c3="#ffd23d"
+c4="#7f6bff";  c5="#ff4fa3";  c6="#4de6e6";  c7="#e3c9dc"
+c8="#553a66";  c9="#ff7095";  c10="#9cffcc"; c11="#ffe27a"
+c12="#a899ff"; c13="#ff85c0"; c14="#85f0f0"; c15="#fff5fb"

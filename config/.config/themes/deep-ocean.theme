@@ -1,0 +1,27 @@
+# Deep Ocean — fondo abisal
+# Azul marino profundo, turquesa bioluminiscente y coral de contraste.
+
+THEME_DESC="Abisal: azul marino, turquesa bioluminiscente y coral"
+
+text="#d6ecf5";     subtext1="#bcd8e6"; subtext0="#a0c0d3"
+overlay2="#84a6bd"; overlay1="#6a8ba3"; overlay0="#527088"
+surface2="#2c4a63"; surface1="#203a51"; surface0="#162b3e"
+base="#06111c";     mantle="#040d16";   crust="#02080f"
+
+rosewater="#ffd2c8"; flamingo="#ffb3a3"; pink="#ff8fa8";     mauve="#b49cff"
+red="#ff5c6c";       maroon="#ff8080";   peach="#ff9f6b";    yellow="#ffd76b"
+green="#4dffc3";     teal="#2ee6d6";     sky="#3dc8ff";      sapphire="#2fa8e6"
+blue="#5c8cff";      lavender="#a3b8ff"
+
+primary="#2ee6d6"    # turquesa
+secondary="#3dc8ff"  # azul cielo
+accent="#ff7f6b"     # coral
+extra="#b49cff"      # medusa
+
+selection="#16405a"
+cursor="#2ee6d6"
+
+c0="#10202f";  c1="#ff5c6c";  c2="#4dffc3";  c3="#ffd76b"
+c4="#5c8cff";  c5="#b49cff";  c6="#2ee6d6";  c7="#bcd8e6"
+c8="#36556e";  c9="#ff8a96";  c10="#85ffd6"; c11="#ffe599"
+c12="#8fb0ff"; c13="#cdbdff"; c14="#7af0e6"; c15="#f0f8fc"

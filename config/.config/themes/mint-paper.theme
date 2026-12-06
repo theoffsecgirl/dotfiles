@@ -1,0 +1,30 @@
+# Mint Paper — tema CLARO fresco
+# Papel blanco verdoso, tinta gris pizarra, verde menta y azul petróleo.
+
+THEME_DESC="Claro y fresco: papel menta, pizarra y azul petróleo (para el día)"
+
+THEME_MODE="light"
+bright="#14201c"
+
+text="#26332e"; subtext1="#33423c"; subtext0="#46564f"
+overlay2="#5c6d66"; overlay1="#75857e"; overlay0="#919f98"
+surface2="#b5c7bf"; surface1="#c8d8d0"; surface0="#d9e6df"
+base="#f2f8f4"; mantle="#e8f1ec"; crust="#dde9e2"
+
+rosewater="#a8565a"; flamingo="#b0605a"; pink="#b04a7a"; mauve="#7a4fb0"
+red="#c0392b"; maroon="#a3454f"; peach="#c0622a"; yellow="#9a7a00"
+green="#2f8a4f"; teal="#1f8077"; sky="#2a78a0"; sapphire="#2a66a0"
+blue="#3a5fb0"; lavender="#6658b0"
+
+primary="#1f8077"  # azul petróleo
+secondary="#2f8a4f"  # menta oscura
+accent="#c0622a"  # naranja tostado
+extra="#7a4fb0"  # violeta
+
+selection="#bfe0d2"
+cursor="#1f8077"
+
+c0="#26332e"; c1="#c0392b"; c2="#2f8a4f"; c3="#9a7a00"
+c4="#3a5fb0"; c5="#a0468a"; c6="#1f8077"; c7="#c8d8d0"
+c8="#5c6d66"; c9="#d9533f"; c10="#3fa362"; c11="#b8960f"
+c12="#5577cc"; c13="#b866a0"; c14="#2fa096"; c15="#fbfdfc"

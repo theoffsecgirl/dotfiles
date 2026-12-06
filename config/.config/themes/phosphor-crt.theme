@@ -1,0 +1,27 @@
+# Phosphor CRT — monitor de fósforo verde de los 80
+# Negro verdoso, verdes fósforo en varios brillos y un toque ámbar de aviso.
+
+THEME_DESC="Retro CRT: fósforo verde sobre negro, ámbar para avisos"
+
+text="#b8f5c4";     subtext1="#9ee6ad"; subtext0="#84d496"
+overlay2="#6bb97e"; overlay1="#559c66"; overlay0="#417f50"
+surface2="#2a5a36"; surface1="#1d4428"; surface0="#12301b"
+base="#050d07";     mantle="#030a05";   crust="#020603"
+
+rosewater="#c8ffd2"; flamingo="#a8ffb8"; pink="#7dffa0";     mauve="#5cff8a"
+red="#ff5f4f";       maroon="#ff8a6b";   peach="#ffb347";    yellow="#ffcc4d"
+green="#33ff66";     teal="#4dffb8";     sky="#66ffd9";      sapphire="#3dd9a8"
+blue="#4dc9a0";      lavender="#a0ffc0"
+
+primary="#33ff66"    # fósforo
+secondary="#9effb0"  # fósforo suave
+accent="#ffb347"     # ámbar
+extra="#4dffb8"      # verde agua
+
+selection="#1f5a2e"
+cursor="#33ff66"
+
+c0="#0f1f13";  c1="#ff5f4f";  c2="#33ff66";  c3="#ffcc4d"
+c4="#3dd9a8";  c5="#7dffa0";  c6="#4dffb8";  c7="#b8f5c4"
+c8="#2f5a3a";  c9="#ff8a6b";  c10="#80ffa0"; c11="#ffe08a"
+c12="#66ffd9"; c13="#a8ffb8"; c14="#8affd6"; c15="#e6ffeb"
